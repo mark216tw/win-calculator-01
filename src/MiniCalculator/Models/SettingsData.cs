@@ -14,6 +14,8 @@ internal sealed class SettingsData
 
     public bool IsScientificMode { get; set; }
 
+    public bool IsCompactMode { get; set; }
+
     public bool ScientificNotation { get; set; }
 
     public WindowPlacement Window { get; set; } = new();

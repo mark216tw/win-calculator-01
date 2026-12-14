@@ -92,7 +92,7 @@
 - 還原時避免超出工作區。
 - 可置頂。
 - 極小模式最小尺寸 190×250，預設 230×300。
-- 極小模式與完整視窗分別保存位置與大小；啟動固定顯示完整視窗。
+- 極小模式與完整視窗分別保存位置與大小，並記住關閉時的視窗模式，下次啟動自動還原。
 - 單一實例，第二次啟動帶回既有視窗。
 
 ## 5. 非功能需求
@@ -212,6 +212,7 @@ AppSettings
 ├─ AngleUnit
 ├─ Memory
 ├─ IsScientificMode
+├─ IsCompactMode
 ├─ ScientificNotation
 ├─ Window
 │  ├─ HasValue
@@ -307,6 +308,7 @@ AppSettings
   "angleUnit": "Deg",
   "memory": 0,
   "isScientificMode": false,
+  "isCompactMode": false,
   "scientificNotation": false,
   "window": {
     "hasValue": true,

@@ -23,6 +23,9 @@ public partial class AppSettings : ObservableObject
     private bool _isScientificMode;
 
     [ObservableProperty]
+    private bool _isCompactMode;
+
+    [ObservableProperty]
     private bool _scientificNotation;
 
     public WindowPlacement Window { get; set; } = new();

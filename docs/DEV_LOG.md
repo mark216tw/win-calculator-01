@@ -4,6 +4,30 @@
 
 ---
 
+## 2026-12-14 - v1.6.3（記住視窗模式）
+
+### 目標
+記住使用者關閉應用程式時的模式，下次啟動時自動還原為極小模式或標準模式。
+
+### 變更
+- `Models/AppSettings.cs`、`Models/SettingsData.cs`：新增 `IsCompactMode` 設定，隨 `settings.json` 保存。
+- `Services/SettingsService.cs`：讀寫 `IsCompactMode`。
+- `Views/MainWindow.xaml.cs`：
+  - `EnterCompactMode()` 將 `IsCompactMode` 設為 `true`，`ExitCompactMode()` 設回 `false`。
+  - 新增 `RestoreCompactMode()`；建構時若 `IsCompactMode` 為 `true`，直接套用極小版面、還原極小視窗位置並暫時置頂，否則維持原本標準版面流程。
+- `Directory.Build.props`：版本提升至 1.6.3（`AssemblyVersion` 維持 1.6.0.0）。
+- 同步更新 `CHANGELOG.md`、`RELEASE_NOTES.md`。
+
+### 問題與解法
+- 極小模式會強制置頂，但關閉時會還原成進極小模式前的置頂狀態；因此啟動還原極小時，先以存檔的 `AlwaysOnTop` 作為「進極小前的值」，再暫時置頂，離開極小時才能正確還原。
+- 極小模式僅支援標準模式，啟動還原時同步強制 `IsStandardSelected` 並關閉科學模式，避免出現極小版面搭配科學模式的衝突狀態。
+
+### 待辦／已知限制
+- 尚未建立 MSIX 安裝檔。
+- 尚未實機驗證高 DPI 多螢幕下的極小模式還原位置。
+
+---
+
 ## 2026-11-26 - v1.6.2（啟動速度優化）
 
 ### 目標

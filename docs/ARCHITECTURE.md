@@ -82,7 +82,7 @@ flowchart TD
 
 ### Models
 
-- `AppSettings`：可觀察的應用程式設定（顯示模式、主題、置頂、角度單位、記憶體、模式、科學記號、視窗位置、極小視窗位置）。
+- `AppSettings`：可觀察的應用程式設定（顯示模式、主題、置頂、角度單位、記憶體、模式、極小模式、科學記號、視窗位置、極小視窗位置）。
 - `SettingsData`：存檔用純 DTO，避免序列化相依於 MVVM 產生的屬性。
 - `EvaluationResult`：求值結果（成功、值、錯誤分類）。
 - `HistoryEntry`：歷史紀錄項目。

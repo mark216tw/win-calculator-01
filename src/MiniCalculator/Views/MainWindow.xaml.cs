@@ -45,7 +45,16 @@ public partial class MainWindow : Window
 
         DataContext = shell;
         InitializeComponent();
-        ApplyNormalLayout(focusInput: false);
+
+        if (_settings.Current.IsCompactMode)
+        {
+            RestoreCompactMode();
+        }
+        else
+        {
+            ApplyNormalLayout(focusInput: false);
+        }
+
         _shell.PropertyChanged += OnShellPropertyChanged;
 
         Closing += OnClosing;
@@ -181,6 +190,19 @@ public partial class MainWindow : Window
         }
     }
 
+    private void RestoreCompactMode()
+    {
+        _shell.IsStandardSelected = true;
+        _shell.IsScientificSelected = false;
+        _settings.Current.IsScientificMode = false;
+
+        _alwaysOnTopBeforeCompact = _settings.Current.AlwaysOnTop;
+        _settings.Current.AlwaysOnTop = true;
+        _isCompact = true;
+
+        ApplyCompactLayout();
+    }
+
     private void ApplyCompactLayout()
     {
         MinWidth = CompactMinWidth;
@@ -293,6 +315,7 @@ public partial class MainWindow : Window
 
         _alwaysOnTopBeforeCompact = _settings.Current.AlwaysOnTop;
         _settings.Current.AlwaysOnTop = true;
+        _settings.Current.IsCompactMode = true;
         _isCompact = true;
         _settings.Save();
 
@@ -310,6 +333,7 @@ public partial class MainWindow : Window
         _settings.Current.AlwaysOnTop = _alwaysOnTopBeforeCompact;
         _shell.IsStandardSelected = true;
         _settings.Current.IsScientificMode = false;
+        _settings.Current.IsCompactMode = false;
         _isCompact = false;
 
         ApplyNormalLayout(focusInput: true);
